@@ -105,7 +105,24 @@ td{padding:12px 10px;border-bottom:1px solid #252b38;font-size:12px;color:#e1e5e
 </style>
 </head>
 <body>
-<div class="app">
+<script type="module">
+import { supabase } from './js/supabase.js';
+
+const { data: { session } } = await supabase.auth.getSession();
+if (!session) {
+  window.location.replace('./login.html');
+} else {
+  document.querySelector('.app')?.style.setProperty('display', 'grid');
+}
+
+supabase.auth.onAuthStateChange((_event, nextSession) => {
+  if (!nextSession) {
+    window.location.replace('./login.html');
+  }
+});
+</script>
+
+<div class="app" style="display:none">
   <aside class="sidebar" id="sidebar">
     <div class="brand">
       <div class="brand-mark">TKD</div>
