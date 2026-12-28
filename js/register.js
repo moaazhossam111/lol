@@ -8,8 +8,20 @@ document.addEventListener('DOMContentLoaded', () => {
   const toggleBtn = document.getElementById('togglePassword');
   const passwordInput = document.getElementById('password');
   const statusMsg = document.getElementById('statusMsg');
+  const guardianGroup = document.getElementById('guardianPhonesGroup');
+  const guardianContainer = document.getElementById('guardianPhonesContainer');
 
   let selectedRole = localStorage.getItem(ROLE_KEY) || 'coach';
+
+  const syncGuardianInputs = () => {
+    if (!guardianGroup || !guardianContainer) return;
+    const isPlayer = selectedRole === 'player';
+    guardianGroup.style.display = isPlayer ? 'block' : 'none';
+    const inputs = guardianContainer.querySelectorAll('.guardian-phone-input');
+    inputs.forEach((input, index) => {
+      input.required = isPlayer && index === 0;
+    });
+  };
 
   const syncRoleUI = (role) => {
     selectedRole = role === 'player' ? 'player' : 'coach';
@@ -19,6 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.classList.toggle('active', isMatch);
       btn.setAttribute('aria-pressed', String(isMatch));
     });
+    syncGuardianInputs();
   };
 
   syncRoleUI(selectedRole);

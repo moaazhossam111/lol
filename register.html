@@ -313,6 +313,53 @@
       Already have an account? <a href="login.html">Sign In</a>
     </div>
   </div>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const roleBtns = document.querySelectorAll('.role-btn');
+      const guardianGroup = document.getElementById('guardianPhonesGroup');
+      const guardianContainer = document.getElementById('guardianPhonesContainer');
+      const addGuardianBtn = document.getElementById('addGuardianPhoneBtn');
+
+      function getSelectedRole() {
+        const active = document.querySelector('.role-btn.active');
+        return active ? active.dataset.role : 'coach';
+      }
+
+      function syncGuardianInputs() {
+        const isPlayer = getSelectedRole() === 'player';
+        guardianGroup.style.display = isPlayer ? 'block' : 'none';
+        const inputs = guardianContainer.querySelectorAll('.guardian-phone-input');
+        inputs.forEach((input, index) => {
+          input.required = isPlayer && index === 0;
+        });
+      }
+
+      syncGuardianInputs();
+
+      roleBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          roleBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          syncGuardianInputs();
+        });
+      });
+
+      addGuardianBtn.addEventListener('click', () => {
+        const row = document.createElement('div');
+        row.className = 'guardian-row';
+        row.innerHTML = `
+          <input type="tel" name="guardianPhones[]" class="guardian-phone-input" placeholder="010xxxxxxxx" />
+          <button type="button" class="btn-remove-phone" title="Remove">×</button>
+        `;
+        row.querySelector('.btn-remove-phone').addEventListener('click', () => {
+          row.remove();
+          syncGuardianInputs();
+        });
+        guardianContainer.appendChild(row);
+        syncGuardianInputs();
+      });
+    });
+  </script>
 
   <script>
     document.addEventListener('DOMContentLoaded', () => {
