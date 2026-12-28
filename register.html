@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up | portfoaad TKD Team Management</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    :root {
+      --bg-dark: #0f172a;
+      --card-bg: #1e293b;
+      --accent: #ef4444;
+      --accent-hover: #dc2626;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body.login-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top right, #1e293b 0%, #0f172a 60%, #020617 100%);
+      color: var(--text-main);
+      padding: 20px;
+    }
+
+    .login-container {
+      width: 100%;
+      max-width: 420px;
+      background: rgba(30, 41, 59, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px 30px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(10px);
+    }
+
+    .brand-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .brand-badge {
+      display: inline-block;
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    .brand-header h1 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .brand-header h1 span {
+      color: var(--accent);
+    }
+
+    .brand-header p {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .role-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 4px;
+      margin-bottom: 22px;
+    }
+
+    .role-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .role-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 7px;
+    }
+
+    .input-wrapper {
+      position: relative;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--text-main);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .form-group input:focus {
+      border-color: var(--accent);
+    }
+
+    .toggle-password {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .toggle-password:hover {
+      color: var(--text-main);
+    }
+
+    /* Guardian phones styles */
+    .guardian-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .guardian-row input {
+      flex: 1;
+    }
+
+    .btn-remove-phone {
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: 10px;
+      padding: 0 14px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .btn-remove-phone:hover {
+      background: rgba(239, 68, 68, 0.3);
+    }
+
+    .btn-add-phone {
+      width: 100%;
+      padding: 9px;
+      border-radius: 8px;
+      border: 1px dashed var(--border);
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      margin-top: 2px;
+    }
+
+    .btn-add-phone:hover {
+      border-color: var(--accent);
+      color: #fff;
+      background: rgba(239, 68, 68, 0.08);
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .btn-submit:hover {
+      background: var(--accent-hover);
+    }
+
+    .status-msg {
+      margin-top: 14px;
+      font-size: 13px;
+      text-align: center;
+      min-height: 18px;
+    }
+
+    .status-msg.error {
+      color: #fca5a5;
+    }
+
+    .status-msg.success {
+      color: #86efac;
+    }
+
+    .auth-footer {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .auth-footer a {
+      color: #fca5a5;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .auth-footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body class="login-page">
+  <div class="login-container">
+    <div class="brand-header">
+      <div class="brand-badge">Taekwondo System</div>
+      <h1>portfoaad <span>TKD</span></h1>
+      <p>Create Account</p>
+    </div>
+
+    <div class="role-switch" role="tablist">
+      <button type="button" class="role-btn active" data-role="coach">Coach</button>
+      <button type="button" class="role-btn" data-role="player">Player</button>
+    </div>
+
+    <form id="registerForm">
+      <div class="form-group">
+        <label for="fullName">Full Name</label>
+        <div class="input-wrapper">
+          <input type="text" id="fullName" name="fullName" required placeholder="Ahmed Hassan" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <div class="input-wrapper">
+          <input type="tel" id="phone" name="phone" required autocomplete="tel" placeholder="010xxxxxxxx" />
+        </div>
+      </div>
+
+      <!-- يظهر فقط للاعبين -->
+      <div class="form-group" id="guardianPhonesGroup" style="display: none;">
+        <label>Guardian Phone Number(s)</label>
+        <div id="guardianPhonesContainer">
+          <div class="guardian-row">
+            <input type="tel" name="guardianPhones[]" class="guardian-phone-input" placeholder="010xxxxxxxx" />
+          </div>
+        </div>
+        <button type="button" class="btn-add-phone" id="addGuardianPhoneBtn">+ Add another guardian phone</button>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <div class="input-wrapper">
+          <input type="email" id="email" name="email" required autocomplete="email" placeholder="name@example.com" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <div class="input-wrapper">
+          <input type="password" id="password" name="password" required minlength="6" autocomplete="new-password" placeholder="At least 6 characters" />
+          <button type="button" class="toggle-password" id="togglePassword">Show</button>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-submit">Create Account</button>
+      <div class="status-msg" id="statusMsg"></div>
+    </form>
+
+    <div class="auth-footer">
+      Already have an account? <a href="login.html">Sign In</a>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const roleBtns = document.querySelectorAll('.role-btn');
+      const guardianGroup = document.getElementById('guardianPhonesGroup');
+      const guardianContainer = document.getElementById('guardianPhonesContainer');
+      const addGuardianBtn = document.getElementById('addGuardianPhoneBtn');
+
+      function updateGuardianVisibility(role) {
+        const isPlayer = role === 'player';
+        guardianGroup.style.display = isPlayer ? 'block' : 'none';
+        const inputs = guardianContainer.querySelectorAll('.guardian-phone-input');
+        inputs.forEach((input, index) => {
+          // الأول بس هو اللي إجباري لما يكون لاعب
+          input.required = isPlayer && index === 0;
+        });
+      }
+
+      // تفعيل الحالة الافتراضية
+      const activeBtn = document.querySelector('.role-btn.active');
+      updateGuardianVisibility(activeBtn ? activeBtn.dataset.role : 'coach');
+
+      roleBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const role = btn.dataset.role;
+          updateGuardianVisibility(role);
+        });
+      });
+
+      // إضافة رقم ولي أمر جديد
+      addGuardianBtn.addEventListener('click', () => {
+        const row = document.createElement('div');
+        row.className = 'guardian-row';
+        row.innerHTML = `
+          <input type="tel" name="guardianPhones[]" class="guardian-phone-input" placeholder="010xxxxxxxx" />
+          <button type="button" class="btn-remove-phone" title="Remove">×</button>
+        `;
+        row.querySelector('.btn-remove-phone').addEventListener('click', () => {
+          row.remove();
+        });
+        guardianContainer.appendChild(row);
+      });
+    });
+  </script>
+  <script type="module" src="js/register.js"></script>
+</body>
+</html>

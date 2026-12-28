@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090b12">
+<title>portfoaad TKD | لوحة إدارة الفريق</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap');
+:root{--bg:#080a10;--panel:#10131d;--panel2:#151927;--line:#272d3d;--muted:#929bad;--text:#f4f6fb;--red:#f21d35;--red2:#a90d23;--green:#20c878;--blue:#328df4;--gold:#f5b942;--purple:#ad68ef;--shadow:0 18px 50px #0008}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 25% -10%,#2a0c18 0,transparent 38%),var(--bg);color:var(--text);font:14px 'Cairo',Inter,system-ui,sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer}
+.app{display:grid;grid-template-columns:245px 1fr;min-height:100vh}
+.sidebar{background:#0b0e16;border-left:1px solid #272b38;padding:22px 15px;display:flex;flex-direction:column;gap:22px;position:sticky;top:0;height:100vh}
+.brand{padding:7px 9px 18px;border-bottom:1px solid var(--line)}
+.brand-mark{width:43px;height:43px;border-radius:14px;background:linear-gradient(145deg,#ff344a,#8e071b);display:grid;place-items:center;font-size:20px;font-weight:900;box-shadow:0 8px 24px #ef173544}
+.brand-name{font-weight:900;font-size:19px;margin-top:10px}.brand-name span{color:var(--red)}.brand small{color:var(--muted);font-size:10px;letter-spacing:1px}
+.nav-label{color:#667084;font-size:10px;font-weight:800;letter-spacing:1.2px;padding:0 11px}
+.nav{display:grid;gap:5px}
+.nav button{border:0;background:transparent;color:#b9c0ce;padding:12px 13px;border-radius:11px;text-align:right;display:flex;gap:12px;align-items:center;transition:.2s}
+.nav button:hover{background:#191e2b;color:white}
+.nav button.active{background:linear-gradient(260deg,#9f1025,#3b111c);color:white;box-shadow:inset -3px 0 var(--red)}
+.nav .ico{width:20px;text-align:center;font-size:17px}
+.side-bottom{margin-top:auto;border:1px solid #292f40;background:linear-gradient(145deg,#151a28,#10131b);border-radius:14px;padding:14px}
+.side-bottom b{display:block;margin-bottom:6px}.side-bottom p{color:var(--muted);font-size:11px;line-height:1.5;margin:0}
+.main{min-width:0}
+.topbar{height:76px;border-bottom:1px solid #252a38;display:flex;align-items:center;justify-content:space-between;padding:0 30px;background:#090b12cc;backdrop-filter:blur(14px);position:sticky;top:0;z-index:5}
+.search{width:min(390px,45vw);position:relative}
+.search input{width:100%;background:#121622;border:1px solid #303749;border-radius:11px;color:white;padding:12px 40px 12px 15px;outline:none}
+.search:before{content:'⌕';position:absolute;right:14px;top:7px;font-size:25px;color:#9aa3b4}
+.top-actions{display:flex;align-items:center;gap:12px}
+.role-select{background:#171c29;border:1px solid #303749;color:white;padding:10px 12px;border-radius:10px}
+.avatar{width:35px;height:35px;border-radius:50%;background:linear-gradient(135deg,#6d778c,#222a3b);display:grid;place-items:center;font-weight:800}
+.user{display:flex;align-items:center;gap:10px}.user small{display:block;color:var(--red);font-size:11px;margin-top:2px}
+.content{padding:27px 30px 50px;max-width:1600px;margin:auto}
+.welcome{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:23px}
+.eyebrow{color:var(--red);font-size:10px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase}
+.welcome h1{font-size:clamp(23px,3vw,34px);margin:7px 0 5px}.welcome p{margin:0;color:var(--muted)}
+.date-pill{border:1px solid var(--line);background:#121622;padding:10px 13px;border-radius:10px;color:#c3cada;font-size:12px}
+.grid{display:grid;gap:17px}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}
+.stat{background:linear-gradient(145deg,#171b29,#0f121b);border:1px solid #2a3040;border-radius:15px;padding:18px;position:relative;overflow:hidden;min-height:112px}
+.stat:after{content:'';position:absolute;width:90px;height:90px;border-radius:50%;background:#f21d3510;left:-22px;top:-28px}
+.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.stat-icon{color:var(--red);font-size:22px}.stat strong{font-size:29px;display:block;margin-top:12px}.stat small{color:var(--green);font-size:11px}
+.two{grid-template-columns:1.35fr 1fr;margin-bottom:18px}
+.panel{background:linear-gradient(145deg,#141825,#0e111a);border:1px solid #292f3e;border-radius:16px;padding:18px;min-width:0;box-shadow:var(--shadow)}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.panel-head h2{font-size:15px;margin:0;display:flex;align-items:center;gap:9px}.panel-head h2 span{color:var(--red);font-size:18px}
+.muted{color:var(--muted)}
+.btn{border:1px solid #3a4255;background:#1a2030;color:#e9edf5;padding:9px 13px;border-radius:9px;font-size:12px;font-weight:700;transition:.2s}
+.btn:hover{border-color:#f21d35;transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(110deg,#f21d35,#a90d23);border-color:#f21d35;color:white}
+.btn.ghost{background:transparent}.btn.danger{color:#ff6676;border-color:#642b38;background:#27141b}
+.chart{height:205px;display:flex;align-items:end;gap:12px;padding:10px 7px 0;border-bottom:1px solid #353b4b;background:repeating-linear-gradient(to bottom,transparent 0,transparent 49px,#272d3a 50px)}
+.bar-group{flex:1;height:100%;display:flex;align-items:end;justify-content:center;gap:5px;position:relative}
+.bar{width:13px;border-radius:5px 5px 0 0;background:linear-gradient(#ff4357,#b50e26);min-height:5px}.bar.alt{background:linear-gradient(#929caf,#46516a)}
+.month{position:absolute;bottom:-23px;font-size:10px;color:#a7afbf}
+.legend{display:flex;gap:16px;color:#aeb6c5;font-size:11px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-left:6px}.dot.gray{background:#8792a7}
+.events{display:grid;gap:0}.event{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #252b39}.event:last-child{border:0}
+.event-icon{width:37px;height:37px;border-radius:11px;background:#29151d;color:#ff5365;display:grid;place-items:center;font-size:17px}
+.event b{font-size:12px}.event small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
+.tag{margin-right:auto;padding:5px 8px;border-radius:20px;font-size:10px;font-weight:800;background:#241b2d;color:#d3a4ff;white-space:nowrap}
+.tag.green{background:#102c22;color:#51e5a2}.tag.blue{background:#12243d;color:#78b8ff}
+.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}
+th{text-align:right;color:#8e98ab;font-size:11px;letter-spacing:.4px;background:#171c29;padding:11px 10px}
+th:first-child{border-radius:0 8px 8px 0}th:last-child{border-radius:8px 0 0 8px}
+td{padding:12px 10px;border-bottom:1px solid #252b38;font-size:12px;color:#e1e5ee}tr:last-child td{border-bottom:0}
+.player-cell{display:flex;align-items:center;gap:9px}.mini-avatar{width:28px;height:28px;border-radius:9px;background:#30394b;display:grid;place-items:center;font-size:11px;font-weight:800}
+.belt{display:inline-flex;align-items:center;gap:6px}.belt i{width:7px;height:15px;border-radius:3px;background:var(--belt)}
+.status{color:#57e6a2;background:#102b21;padding:5px 8px;border-radius:20px;font-size:10px;font-weight:800}
+.actions{display:flex;gap:6px}.icon-btn{background:#1b2130;border:1px solid #333b4e;color:#bdc5d4;border-radius:7px;padding:5px 8px}
+.bottom-grid{grid-template-columns:1.35fr 1fr}
+.attendance-flex{display:flex;align-items:center;gap:22px;padding:8px 0}
+.ring{width:100px;height:100px;border-radius:50%;background:conic-gradient(var(--green) 0 87%,#2b3443 87% 100%);display:grid;place-items:center;position:relative;flex-shrink:0}
+.ring:before{content:'';position:absolute;inset:9px;background:#111622;border-radius:50%}
+.ring div{z-index:1;text-align:center;font-weight:900;font-size:22px}.ring small{display:block;font-size:9px;color:var(--muted);font-weight:500}
+.att-list{display:grid;gap:10px;color:#cbd2df;font-size:12px}.att-list b{color:white}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.quick button{background:#171d2a;border:1px solid #2c3446;color:#e9edf5;border-radius:11px;padding:13px 5px;font-size:11px}
+.quick button span{display:block;color:var(--red);font-size:19px;margin-bottom:7px}
+.page-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.page-title h1{margin:0;font-size:25px}.page-title p{margin:6px 0 0;color:var(--muted)}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:15px}
+.field{background:#0d111b;border:1px solid #343c50;color:white;padding:10px 11px;border-radius:9px;outline:none;min-width:0}
+.field:focus{border-color:var(--red)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-grid label{display:grid;gap:6px;color:#aeb7c8;font-size:11px}.form-grid .field{width:100%}
+.records-section{margin-top:26px}
+.filters-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.forms-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+.card{background:linear-gradient(145deg,#141825,#0e111a);border:1px solid #292f3e;border-radius:14px;padding:16px;display:grid;gap:10px}
+.card h3{margin:0 0 4px;font-size:15px}
+.card button{background:linear-gradient(110deg,#f21d35,#a90d23);border:0;color:#fff;padding:10px 14px;border-radius:9px;font-weight:700}
+.modal-backdrop{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:18px;z-index:20}
+.modal-backdrop.show{display:flex}
+.modal{width:min(540px,100%);background:#141927;border:1px solid #384156;border-radius:17px;padding:22px;box-shadow:0 30px 90px #000b}
+.modal h2{margin:0 0 17px}.modal-actions{display:flex;justify-content:start;gap:8px;margin-top:18px}
+.empty{padding:35px;text-align:center;color:var(--muted)}
+.notice{border:1px solid #5c4522;background:#2a2112;color:#f1ce81;padding:12px 14px;border-radius:10px;font-size:11px;line-height:1.5;margin-top:16px}
+.hidden{display:none!important}.mobile-menu{display:none}
+@media(max-width:1100px){.stats{grid-template-columns:repeat(2,1fr)}.two,.bottom-grid,.forms-grid,.filters-row{grid-template-columns:1fr}.sidebar{width:210px}.app{grid-template-columns:210px 1fr}}
+@media(max-width:760px){.app{display:block}.sidebar{position:fixed;z-index:10;right:-250px;top:0;width:238px;transition:.25s;box-shadow:var(--shadow)}.sidebar.open{right:0}.topbar{padding:0 15px;height:66px}.mobile-menu{display:inline-block;background:#171d2a;border:1px solid #303749;color:white;border-radius:9px;padding:8px 11px;margin-left:9px}.search{width:100%;max-width:250px}.user .user-text{display:none}.content{padding:22px 14px 40px}.welcome{align-items:start;flex-direction:column}.date-pill{display:none}.stats{gap:10px}.stat{padding:14px;min-height:100px}.stat strong{font-size:24px}.panel{padding:14px}.quick{grid-template-columns:repeat(2,1fr)}.form-grid{grid-template-columns:1fr}.role-select{max-width:120px;padding:9px 6px;font-size:11px}.top-actions{gap:8px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">TKD</div>
+      <div class="brand-name">portfoaad <span>TKD</span></div>
+      <small>نظام إدارة الفريق</small>
+    </div>
+    <div class="nav-label">القائمة الرئيسية</div>
+    <nav class="nav" id="nav">
+      <button class="active" data-page="dashboard"><span class="ico">▦</span>لوحة التحكم</button>
+      <button data-page="players"><span class="ico">♟</span>اللاعبون</button>
+      <button data-page="training"><span class="ico">◈</span>التدريب</button>
+      <button data-page="attendance"><span class="ico">☑</span>الحضور</button>
+      <button data-page="tournaments"><span class="ico">🏆</span>البطولات</button>
+      <button data-page="results"><span class="ico">◎</span>النتائج</button>
+      <button data-page="reports"><span class="ico">▥</span>التقارير</button>
+    </nav>
+    <div class="side-bottom">
+      <b>🥋 تدرّب بقوة. قاتل بثبات.</b>
+      <p>فريق واحد، هدف واحد. تطوّر كل يوم.</p>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div style="display:flex;align-items:center;min-width:0">
+        <button class="mobile-menu" id="mobileMenu">☰</button>
+        <div class="search"><input id="globalSearch" placeholder="ابحث عن لاعب أو بطولة..."></div>
+      </div>
+      <div class="top-actions">
+        <select class="role-select" id="roleSelect" aria-label="اختر وضع العرض">
+          <option value="coach">عرض المدرب</option>
+          <option value="player">عرض اللاعب</option>
+        </select>
+        <button class="btn ghost" id="signOutBtn" type="button">تسجيل الخروج</button>
+        <div class="user">
+          <div class="avatar" id="avatar">م</div>
+          <div class="user-text">
+            <b id="userName">كابتن معاذ</b>
+            <small id="userRole">حساب مدرب</small>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="content">
+      <div id="content"></div>
+
+      <section id="recordsSection" class="records-section panel">
+        <div class="panel-head">
+          <h2><span>🏅</span> إدارة الترقيات والبطولات</h2>
+          <small id="userInfo" class="muted">جاري التحقق من الحساب...</small>
+        </div>
+
+        <div class="filters-row">
+          <div class="form-grid" style="grid-template-columns:1fr">
+            <label for="playerSelect">اختر اللاعب
+              <select class="field" id="playerSelect">
+                <option value="">جاري تحميل اللاعبين...</option>
+              </select>
+            </label>
+          </div>
+          <div class="form-grid" style="grid-template-columns:1fr">
+            <label for="playerSearch">بحث باسم اللاعب
+              <input class="field" type="text" id="playerSearch" placeholder="اكتب اسم اللاعب..." />
+            </label>
+          </div>
+        </div>
+
+        <div id="coachForms" class="forms-grid">
+          <form id="beltForm" class="card">
+            <h3>تسجيل ترقية حزام</h3>
+            <input class="field" type="text" id="oldBelt" placeholder="الحزام القديم (مثال: أزرق)" required />
+            <input class="field" type="text" id="newBelt" placeholder="الحزام الجديد (مثال: أحمر)" required />
+            <input class="field" type="date" id="promotedAt" required />
+            <input class="field" type="text" id="beltNotes" placeholder="ملاحظات (اختياري)" />
+            <button type="submit">حفظ الترقية</button>
+          </form>
+
+          <form id="championshipForm" class="card">
+            <h3>تسجيل بطولة</h3>
+            <input class="field" type="text" id="tournamentName" placeholder="اسم البطولة (مثال: بطولة الجمهورية)" required />
+            <input class="field" type="text" id="level" placeholder="المستوى (جمهورية / دولية / منطقة)" />
+            <input class="field" type="text" id="medal" placeholder="الميدالية (ذهب / فضة / برونز)" />
+            <input class="field" type="date" id="eventDate" required />
+            <input class="field" type="text" id="champNotes" placeholder="ملاحظات (اختياري)" />
+            <button type="submit">حفظ البطولة</button>
+          </form>
+        </div>
+
+        <p id="recordsStatus" class="muted"></p>
+
+        <h3>سجل ترقيات الأحزمة</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>اللاعب</th>
+                <th>من</th>
+                <th>إلى</th>
+                <th>التاريخ</th>
+                <th>ملاحظات</th>
+              </tr>
+            </thead>
+            <tbody id="beltsTbody"></tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top:18px">سجل البطولات</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>اللاعب</th>
+                <th>البطولة</th>
+                <th>المستوى</th>
+                <th>الميدالية</th>
+                <th>التاريخ</th>
+              </tr>
+            </thead>
+            <tbody id="champsTbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop"><div class="modal" id="modal"></div></div>
+
+<script>
+const KEY='portfoaad_tkd_ar_v1';
+const seed={
+ players:[
+  {id:1,name:'أحمد صلاح',age:19,weight:54,belt:'أزرق',phone:'01000000001',status:'نشط'},
+  {id:2,name:'عمر مصطفى',age:18,weight:58,belt:'أحمر',phone:'01000000002',status:'نشط'},
+  {id:3,name:'كريم بدر',age:20,weight:63,belt:'أخضر',phone:'01000000003',status:'نشط'},
+  {id:4,name:'زياد حسن',age:17,weight:68,belt:'أزرق',phone:'01000000004',status:'نشط'},
+  {id:5,name:'يوسف عادل',age:19,weight:73,belt:'أحمر',phone:'01000000005',status:'نشط'}
+ ],
+ events:[
+  {id:1,title:'بطولة الجامعات',date:'2027-01-15',place:'جامعة الإسماعيلية',type:'بطولة'},
+  {id:2,title:'معسكر إعداد الفريق',date:'2026-12-30',place:'صالة الفريق',type:'تدريب'},
+  {id:3,title:'بورسعيد المفتوحة',date:'2027-02-05',place:'بورسعيد',type:'بطولة'}
+ ],
+ attendance:{},
+ results:[
+  {id:1,player:'أحمد صلاح',event:'بطولة الجامعات',result:'ذهب',date:'2026-11-20'},
+  {id:2,player:'عمر مصطفى',event:'بورسعيد المفتوحة',result:'فضة',date:'2026-10-12'}
+ ],
+ sessions:[
+  {id:1,title:'أساسيات الكيروجي',date:'2026-12-28',time:'18:00',focus:'حركة القدمين والمسافات',coach:'كابتن معاذ'},
+  {id:2,title:'السرعة ورد الفعل',date:'2026-12-30',time:'19:00',focus:'تمارين رد الفعل',coach:'كابتن معاذ'}
+ ]
+};
+let data;
+try{data=JSON.parse(localStorage.getItem(KEY))||structuredClone(seed)}catch(e){data=JSON.parse(JSON.stringify(seed))}
+let page='dashboard',role=localStorage.getItem('portfoaad_tkd_role')||'coach',editingId=null;
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function save(){localStorage.setItem(KEY,JSON.stringify(data))}
+function today(){return new Date().toISOString().slice(0,10)}
+function fmt(d){if(!d)return '—';return new Date(d+'T00:00:00').toLocaleDateString('ar-EG',{day:'2-digit',month:'short',year:'numeric'})}
+function initials(n){return (n||'?').split(' ').map(x=>x[0]).slice(0,2).join('')}
+function setPage(p){page=p;$('#sidebar').classList.remove('open');render()}
+function nav(){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page))}
+function stat(label,value,icon,sub=''){return `<div class="stat"><div class="stat-top"><span>${label}</span><span class="stat-icon">${icon}</span></div><strong>${value}</strong><small>${sub}</small></div>`}
+function beltColor(b){return ({'أبيض':'#eee','أصفر':'#f5cf36','أخضر':'#21c878','أزرق':'#328df4','أحمر':'#f21d35','أسود':'#111'})[b]||'#929bad'}
+function playerRows(list){if(!list.length)return `<tr><td colspan="6"><div class="empty">لا يوجد لاعبون مطابقون.</div></td></tr>`;return list.map(p=>`<tr><td>${p.id}</td><td><div class="player-cell"><div class="mini-avatar">${initials(p.name)}</div><b>${esc(p.name)}</b></div></td><td>${p.weight} كجم</td><td><span class="belt"><i style="--belt:${beltColor(p.belt)}"></i>حزام ${esc(p.belt)}</span></td><td><span class="status">${esc(p.status)}</span></td><td><div class="actions"><button class="icon-btn" onclick="viewPlayer(${p.id})" title="عرض">◉</button>${role==='coach'?`<button class="icon-btn" onclick="editPlayer(${p.id})" title="تعديل">✎</button><button class="icon-btn" onclick="deletePlayer(${p.id})" title="حذف">×</button>`:''}</div></td></tr>`).join('')}
+function table(list){return `<div class="table-wrap"><table><thead><tr><th>#</th><th>اللاعب</th><th>الوزن</th><th>الحزام</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody>${playerRows(list)}</tbody></table></div>`}
+
+function dashboard(){
+  let present=Object.values(data.attendance[today()]||{}).filter(v=>v==='حاضر').length;
+  let total=data.players.length;
+  let pct=total?Math.round(present/total*100):0;
+  return `
+  <div class="welcome">
+    <div>
+      <div class="eyebrow">نظرة عامة على الفريق / موسم 2026–27</div>
+      <h1>أهلاً بك، ${role==='coach'?'كابتن معاذ':'لاعب'} <span style="color:var(--red)">✦</span></h1>
+      <p>نظام إدارة فريق portfoaad للتايكوندو</p>
+    </div>
+    <div class="date-pill">◷ ${new Date().toLocaleDateString('ar-EG',{weekday:'short',day:'numeric',month:'short',year:'numeric'})}</div>
+  </div>
+  <div class="grid stats">
+    ${stat('إجمالي اللاعبين',total,'♟','اللاعبون المسجلون')}
+    ${stat('الأبطال',data.results.length,'🏆','الإنجازات المسجلة')}
+    ${stat('حصص التدريب',data.sessions.length,'◈','الحصص القادمة')}
+    ${stat('البطولات والفعاليات',data.events.length,'⚑','منافسات وأنشطة')}
+  </div>
+  <div class="grid two">
+    <section class="panel">
+      <div class="panel-head"><h2><span>⌁</span> نشاط الفريق</h2><span class="muted" style="font-size:11px">آخر 6 أشهر</span></div>
+      <div class="legend"><span><i class="dot"></i>الانتصارات</span><span><i class="dot gray"></i>المشاركة</span></div>
+      <div class="chart">${[35,48,61,68,82,90].map((v,i)=>`<div class="bar-group"><div class="bar" style="height:${v}%"></div><div class="bar alt" style="height:${Math.max(12,v-28)}%"></div><span class="month">${['يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][i]}</span></div>`).join('')}</div>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><h2><span>▣</span> الفعاليات القادمة</h2><button class="btn ghost" onclick="setPage('tournaments')">عرض الكل ←</button></div>
+      <div class="events">${data.events.slice().sort((a,b)=>a.date.localeCompare(b.date)).slice(0,4).map(e=>`<div class="event"><div class="event-icon">${e.type==='تدريب'?'◈':'🏆'}</div><div><b>${esc(e.title)}</b><small>${fmt(e.date)} · ${esc(e.place)}</small></div><span class="tag ${e.type==='تدريب'?'blue':''}">${esc(e.type)}</span></div>`).join('')||'<div class="empty">لا توجد فعاليات مجدولة.</div>'}</div>
+    </section>
+  </div>
+  <div class="grid bottom-grid">
+    <section class="panel">
+      <div class="panel-head"><h2><span>♟</span> نظرة على اللاعبين</h2><button class="btn ghost" onclick="setPage('players')">عرض الكل ←</button></div>
+      ${table(data.players.slice(0,5))}
+    </section>
+    <section class="panel">
+      <div class="panel-head"><h2><span>☑</span> حضور اليوم</h2><button class="btn ghost" onclick="setPage('attendance')">فتح السجل ←</button></div>
+      <div class="attendance-flex">
+        <div class="ring" style="background:conic-gradient(var(--green) 0 ${pct}%,#2b3443 ${pct}% 100%)"><div>${pct}%<small>حاضر</small></div></div>
+        <div class="att-list">
+          <span><i class="dot" style="background:var(--green)"></i><b>${present}</b> حاضر</span>
+          <span><i class="dot" style="background:var(--red)"></i><b>${total-present}</b> لم يُسجل</span>
+          <span>الإجمالي: <b>${total}</b></span>
+        </div>
+      </div>
+      <div class="panel-head" style="margin:14px 0 10px"><h2><span>⚡</span> إجراءات سريعة</h2></div>
+      <div class="quick">
+        <button onclick="openPlayerModal()"><span>＋</span>إضافة لاعب</button>
+        <button onclick="setPage('attendance')"><span>☑</span>الحضور</button>
+        <button onclick="openEventModal()"><span>🏆</span>إضافة بطولة</button>
+        <button onclick="setPage('reports')"><span>▥</span>التقارير</button>
+      </div>
+    </section>
+  </div>`;
+}
+
+function playersPage(){return `<div class="page-title"><div><h1>اللاعبون</h1><p>إدارة ملفات اللاعبين وبياناتهم.</p></div>${role==='coach'?'<button class="btn primary" onclick="openPlayerModal()">＋ إضافة لاعب</button>':''}</div><div class="toolbar"><input class="field" id="playerFilter" placeholder="بحث بالاسم..." oninput="filterPlayers()"><select class="field" id="beltFilter" onchange="filterPlayers()"><option value="">كل الأحزمة</option>${['أبيض','أصفر','أخضر','أزرق','أحمر','أسود'].map(x=>`<option>${x}</option>`).join('')}</select><select class="field" id="statusFilter" onchange="filterPlayers()"><option value="">كل الحالات</option><option>نشط</option><option>غير نشط</option></select></div><section class="panel" id="playersTable">${table(data.players)}</section><div class="notice">ملاحظة: البيانات الحالية محفوظة محلياً في المتصفح لحين ربط السجلات بالكامل بقاعدة البيانات.</div>`}
+function trainingPage(){return `<div class="page-title"><div><h1>جدول التدريب</h1><p>تنظيم الحصص التدريبية وتحديد هدف كل تمرين.</p></div>${role==='coach'?'<button class="btn primary" onclick="openSessionModal()">＋ إضافة حصة</button>':''}</div><section class="panel"><div class="events">${data.sessions.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(s=>`<div class="event"><div class="event-icon">◈</div><div style="flex:1"><b>${esc(s.title)}</b><small>${fmt(s.date)} · ${esc(s.time)} · ${esc(s.focus)}</small><small>المدرب: ${esc(s.coach)}</small></div>${role==='coach'?`<button class="btn danger" onclick="deleteSession(${s.id})">حذف</button>`:'<span class="tag blue">مجدول</span>'}</div>`).join('')||'<div class="empty">لا توجد حصص تدريبية.</div>'}</div></section>`}
+function attendancePage(){let day=$('#attendanceDate')?.value||today(),records=data.attendance[day]||{};return `<div class="page-title"><div><h1>سجل الحضور</h1><p>تسجيل حضور اللاعبين في كل تدريب.</p></div><input class="field" id="attendanceDate" type="date" value="${day}" onchange="render()"></div><section class="panel"><div class="panel-head"><h2><span>☑</span> ${fmt(day)}</h2><span class="muted">${Object.keys(records).length} / ${data.players.length} تم تسجيلهم</span></div><div class="table-wrap"><table><thead><tr><th>اللاعب</th><th>الوزن</th><th>الحضور</th></tr></thead><tbody>${data.players.map(p=>`<tr><td><div class="player-cell"><div class="mini-avatar">${initials(p.name)}</div><b>${esc(p.name)}</b></div></td><td>${p.weight} كجم</td><td>${role==='coach'?`<select class="field" style="padding:7px" onchange="markAttendance('${day}',${p.id},this.value)"><option value="">لم يُسجل</option><option ${records[p.id]==='حاضر'?'selected':''}>حاضر</option><option ${records[p.id]==='غائب'?'selected':''}>غائب</option><option ${records[p.id]==='متأخر'?'selected':''}>متأخر</option></select>`:`<span class="tag ${records[p.id]==='حاضر'?'green':'blue'}">${esc(records[p.id]||'لم يُسجل')}</span>`}</td></tr>`).join('')}</tbody></table></div></section>`}
+function tournamentsPage(){return `<div class="page-title"><div><h1>البطولات والفعاليات</h1><p>متابعة البطولات والمعسكرات والمواعيد المهمة.</p></div>${role==='coach'?'<button class="btn primary" onclick="openEventModal()">＋ إضافة فعالية</button>':''}</div><section class="panel"><div class="events">${data.events.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(e=>`<div class="event"><div class="event-icon">${e.type==='تدريب'?'◈':'🏆'}</div><div style="flex:1"><b>${esc(e.title)}</b><small>${fmt(e.date)} · ${esc(e.place)}</small></div><span class="tag ${e.type==='تدريب'?'blue':''}">${esc(e.type)}</span>${role==='coach'?`<button class="btn danger" onclick="deleteEvent(${e.id})">حذف</button>`:''}</div>`).join('')||'<div class="empty">لا توجد فعاليات.</div>'}</div></section>`}
+function resultsPage(){return `<div class="page-title"><div><h1>النتائج والإنجازات</h1><p>توثيق الميداليات والنتائج في البطولات.</p></div>${role==='coach'?'<button class="btn primary" onclick="openResultModal()">＋ إضافة نتيجة</button>':''}</div><section class="panel"><div class="table-wrap"><table><thead><tr><th>اللاعب</th><th>البطولة</th><th>الإنجاز</th><th>التاريخ</th>${role==='coach'?'<th></th>':''}</tr></thead><tbody>${data.results.map(r=>`<tr><td><b>${esc(r.player)}</b></td><td>${esc(r.event)}</td><td><span class="tag ${r.result==='ذهب'?'green':''}">${esc(r.result)}</span></td><td>${fmt(r.date)}</td>${role==='coach'?`<td><button class="btn danger" onclick="deleteResult(${r.id})">حذف</button></td>`:''}</tr>`).join('')||`<tr><td colspan="5"><div class="empty">لا توجد نتائج مسجلة.</div></td></tr>`}</tbody></table></div></section>`}
+function reportsPage(){let active=data.players.filter(p=>p.status==='نشط').length;let medals=data.results.filter(r=>['ذهب','فضة','برونز'].includes(r.result)).length;let weights=data.players.map(p=>p.weight);let avg=weights.length?(weights.reduce((a,b)=>a+b,0)/weights.length).toFixed(1):0;return `<div class="page-title"><div><h1>التقارير</h1><p>ملخص سريع لبيانات الفريق.</p></div><button class="btn" onclick="window.print()">⤓ طباعة التقرير</button></div><div class="grid stats">${stat('اللاعبون المسجلون',data.players.length,'♟','كل الملفات')}${stat('اللاعبون النشطون',active,'✓','نشط حالياً')}${stat('الميداليات المسجلة',medals,'🏆','ذهب وفضة وبرونز')}${stat('متوسط الوزن',avg+' كجم','↗','بين اللاعبين')}</div><section class="panel"><div class="panel-head"><h2><span>▥</span> ملخص قائمة الفريق</h2></div>${table(data.players)}</section>`}
+function playerView(){let p=data.players[0];return `<div class="welcome"><div><div class="eyebrow">بوابة اللاعب</div><h1>أهلاً، ${esc(p?.name||'لاعب')}</h1><p>بياناتك التدريبية وآخر أخبار الفريق.</p></div></div><div class="grid stats">${stat('وزنك الحالي',(p?.weight||'—')+' كجم','⚖','الملف الشخصي')}${stat('حزامك الحالي',(p?.belt||'—'),'🥋','الرتبة الحالية')}${stat('حصص الفريق',data.sessions.length,'◈','القادمة')}${stat('إنجازاتك',data.results.filter(r=>r.player===p?.name).length,'🏆','النتائج المسجلة')}</div>`}
+
+function render(){
+  nav();
+  $('#roleSelect').value=role;
+  $('#userName').textContent=role==='coach'?'كابتن معاذ':'معاينة لاعب';
+  $('#userRole').textContent=role==='coach'?'حساب مدرب':'حساب لاعب';
+  $('#avatar').textContent=role==='coach'?'م':'ل';
+  if($('#coachForms')) $('#coachForms').classList.toggle('hidden',role!=='coach');
+  if(role==='player'){$('#content').innerHTML=playerView();return}
+  let views={dashboard,players:playersPage,training:trainingPage,attendance:attendancePage,tournaments:tournamentsPage,results:resultsPage,reports:reportsPage};
+  $('#content').innerHTML=views[page]();
+}
+
+function filterPlayers(){let q=($('#playerFilter')?.value||'').toLowerCase(),b=$('#beltFilter')?.value||'',s=$('#statusFilter')?.value||'';let list=data.players.filter(p=>p.name.toLowerCase().includes(q)&&(!b||p.belt===b)&&(!s||p.status===s));$('#playersTable').innerHTML=table(list)}
+function openModal(title,body,submitText,handler){$('#modal').innerHTML=`<h2>${title}</h2>${body}<div class="modal-actions"><button class="btn" onclick="closeModal()">إلغاء</button><button class="btn primary" id="modalSubmit">${submitText}</button></div>`;$('#modalBackdrop').classList.add('show');$('#modalSubmit').onclick=handler}
+function closeModal(){$('#modalBackdrop').classList.remove('show')}
+function openPlayerModal(id=null){if(role!=='coach')return;editingId=id;let p=id?data.players.find(x=>x.id===id):{name:'',age:'',weight:'',belt:'أبيض',phone:'',status:'نشط'};openModal(id?'تعديل لاعب':'إضافة لاعب جديد',`<div class="form-grid"><label>الاسم الكامل<input class="field" id="fName" value="${esc(p.name)}" required></label><label>العمر<input class="field" id="fAge" type="number" min="5" max="80" value="${p.age||''}"></label><label>الوزن (كجم)<input class="field" id="fWeight" type="number" min="1" max="200" value="${p.weight||''}" required></label><label>الحزام<select class="field" id="fBelt">${['أبيض','أصفر','أخضر','أزرق','أحمر','أسود'].map(x=>`<option ${p.belt===x?'selected':''}>${x}</option>`).join('')}</select></label><label>الهاتف<input class="field" id="fPhone" value="${esc(p.phone||'')}" placeholder="اختياري"></label><label>الحالة<select class="field" id="fStatus"><option ${p.status==='نشط'?'selected':''}>نشط</option><option ${p.status==='غير نشط'?'selected':''}>غير نشط</option></select></label></div>`,id?'حفظ التعديلات':'إضافة لاعب',()=>{let name=$('#fName').value.trim(),weight=Number($('#fWeight').value);if(!name||!weight){alert('من فضلك أدخل اسم اللاعب ووزناً صحيحاً.');return}let obj={id:id||Date.now(),name,age:Number($('#fAge').value)||'',weight,belt:$('#fBelt').value,phone:$('#fPhone').value.trim(),status:$('#fStatus').value};if(id)data.players=data.players.map(x=>x.id===id?obj:x);else data.players.push(obj);save();closeModal();render()})}
+function editPlayer(id){openPlayerModal(id)}function deletePlayer(id){let p=data.players.find(x=>x.id===id);if(confirm(`حذف ${p.name} من القائمة؟`)){data.players=data.players.filter(x=>x.id!==id);save();render()}}
+function viewPlayer(id){let p=data.players.find(x=>x.id===id);openModal('ملف اللاعب',`<div class="events"><div class="event"><div class="mini-avatar">${initials(p.name)}</div><div><b>${esc(p.name)}</b><small>${esc(p.status)}</small></div></div></div><div class="form-grid"><label>العمر<strong>${p.age||'—'}</strong></label><label>الوزن<strong>${p.weight} كجم</strong></label><label>الحزام<strong>${esc(p.belt)}</strong></label><label>الهاتف<strong>${esc(p.phone||'—')}</strong></label></div>`,'إغلاق',closeModal)}
+function markAttendance(day,id,value){if(!data.attendance[day])data.attendance[day]={};if(value)data.attendance[day][id]=value;else delete data.attendance[day][id];save();render()}
+function openEventModal(){openModal('إضافة فعالية',`<div class="form-grid"><label>اسم الفعالية<input class="field" id="eTitle"></label><label>النوع<select class="field" id="eType"><option>بطولة</option><option>تدريب</option><option>معسكر</option><option>أخرى</option></select></label><label>التاريخ<input class="field" id="eDate" type="date" value="${today()}"></label><label>المكان<input class="field" id="ePlace"></label></div>`,'حفظ الفعالية',()=>{let title=$('#eTitle').value.trim(),date=$('#eDate').value;if(!title||!date){alert('أدخل اسم الفعالية والتاريخ.');return}data.events.push({id:Date.now(),title,date,place:$('#ePlace').value.trim()||'يُحدد لاحقاً',type:$('#eType').value});save();closeModal();render()})}
+function deleteEvent(id){if(confirm('حذف هذه الفعالية؟')){data.events=data.events.filter(x=>x.id!==id);save();render()}}
+function openSessionModal(){openModal('إضافة حصة تدريبية',`<div class="form-grid"><label>عنوان الحصة<input class="field" id="sTitle"></label><label>التاريخ<input class="field" id="sDate" type="date" value="${today()}"></label><label>الوقت<input class="field" id="sTime" type="time" value="18:00"></label><label>التركيز التدريبي<input class="field" id="sFocus" placeholder="مثال: حركة القدمين"></label></div>`,'حفظ الحصة',()=>{let title=$('#sTitle').value.trim();if(!title){alert('أدخل عنوان الحصة.');return}data.sessions.push({id:Date.now(),title,date:$('#sDate').value,time:$('#sTime').value,focus:$('#sFocus').value,coach:'كابتن معاذ'});save();closeModal();render()})}
+function deleteSession(id){if(confirm('حذف هذه الحصة؟')){data.sessions=data.sessions.filter(x=>x.id!==id);save();render()}}
+function openResultModal(){openModal('تسجيل نتيجة',`<div class="form-grid"><label>اللاعب<select class="field" id="rPlayer">${data.players.map(p=>`<option>${esc(p.name)}</option>`).join('')}</select></label><label>البطولة<input class="field" id="rEvent"></label><label>الإنجاز<select class="field" id="rResult"><option>ذهب</option><option>فضة</option><option>برونز</option><option>مشاركة</option></select></label><label>التاريخ<input class="field" id="rDate" type="date" value="${today()}"></label></div>`,'حفظ النتيجة',()=>{let event=$('#rEvent').value.trim();if(!event){alert('أدخل اسم البطولة.');return}data.results.push({id:Date.now(),player:$('#rPlayer').value,event,result:$('#rResult').value,date:$('#rDate').value});save();closeModal();render()})}
+function deleteResult(id){if(confirm('حذف هذه النتيجة؟')){data.results=data.results.filter(x=>x.id!==id);save();render()}}
+
+$('#nav').addEventListener('click',e=>{let b=e.target.closest('button[data-page]');if(b)setPage(b.dataset.page)});
+$('#roleSelect').addEventListener('change',e=>{role=e.target.value;localStorage.setItem('portfoaad_tkd_role',role);render()});
+$('#mobileMenu').addEventListener('click',()=>$('#sidebar').classList.toggle('open'));
+$('#globalSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){setPage('players');setTimeout(()=>{let f=$('#playerFilter');if(f){f.value=e.target.value;filterPlayers()}},0)}});
+$('#modalBackdrop').addEventListener('click',e=>{if(e.target.id==='modalBackdrop')closeModal()});
+render();
+</script>
+
+<script type="module">
+try {
+  const { supabase } = await import('./js/supabase.js');
+  const signOutBtn = document.querySelector('#signOutBtn');
+  if (signOutBtn) {
+    signOutBtn.addEventListener('click', async () => {
+      await supabase.auth.signOut();
+      window.location.href = './login.html';
+    });
+  }
+} catch (e) {
+  const signOutBtn = document.querySelector('#signOutBtn');
+  if (signOutBtn) {
+    signOutBtn.addEventListener('click', () => {
+      window.location.href = './login.html';
+    });
+  }
+}
+</script>
+<script type="module" src="./js/records.js"></script>
+</body>
+</html>
